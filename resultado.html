@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#0c1729;color:#eff7ff;font:17px/1.48 Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:35px 45px}
+header,.barra,.nums{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{font:bold 14px monospace;letter-spacing:1.4px;color:var(--cor)}
+h1{font-size:36px;letter-spacing:-1.1px;margin:20px 0 17px}
+.nums div{background:#152842;border-radius:9px;padding:16px 20px;flex:1}
+small{color:#c0cfe0;font-size:15px}.nums b{display:block;font-size:25px;color:var(--cor);margin-top:5px}
+.barra{margin:22px 0 12px}input{background:#0c1729;border:1px solid #627594;color:white;font-size:16px;padding:9px;border-radius:7px;max-width:52%}
+.roll{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;white-space:nowrap}
+td,th{padding:12px 14px;border-bottom:1px solid #2a405a}
+th{color:#b4cae4;font-size:14px;background:#162842}
+td:first-child{font-family:monospace;color:var(--cor);font-size:16px}
+details{border-left:3px solid var(--cor);padding:15px 18px;background:#14263c;margin-top:23px}
+summary{cursor:pointer;font-weight:bold}p{margin:10px 0 0;color:#d7e4f2}
+footer{margin-top:18px;color:#97b2cb;font-size:14px}
+@media(max-width:680px){main{padding:20px 14px}.nums{flex-wrap:wrap}.nums div{min-width:125px;padding:10px}h1{font-size:27px}.nums b{font-size:21px}header{font-size:12px}}
+</style><title>A resposta mais rápida foi a que falhou</title><main style="--cor:#7cdef0">
+<header><span>BRUNO NUNES &nbsp; / &nbsp; LAB 04</span><span>DNS  /  PCAP</span></header>
+<h1>A resposta mais rápida foi a que falhou</h1><section class="nums"><div><small>Pares</small><b>3</b></div><div><small>NXDOMAIN</small><b>1</b></div><div><small>Servidor DNS</small><b>192.0.2.53</b></div></section>
+<div class="barra"><strong>Resultados · <span id="total">3</span></strong>
+<input type="search" placeholder="Filtrar linhas" aria-label="Filtrar linhas"></div>
+<div class="roll"><table><thead><tr><th>Quadros</th><th>Consulta A</th><th>Resposta</th><th>Tempo</th><th>Registros</th></tr></thead><tbody><tr><td>1 / 2</td><td>portal.example</td><td>NOERROR</td><td>18 ms</td><td>1</td></tr><tr><td>3 / 4</td><td>portla.example</td><td>NXDOMAIN</td><td>14 ms</td><td>0</td></tr><tr><td>5 / 6</td><td>portal.example</td><td>NOERROR</td><td>20 ms</td><td>1</td></tr></tbody></table></div>
+<details><summary>O servidor ficou fora do ar?</summary><p>O resolvedor respondeu aos três pedidos. Compare portla com portal. A resposta negativa chegou em 14 ms. A captura não mostra o serviço web.</p></details>
+<footer>Estudo independente com dados de laboratório &nbsp; · &nbsp; O filtro altera apenas a tabela.</footer></main><script>
+document.querySelector('input').oninput=e=>{
+ let n=0
+ document.querySelectorAll('tbody tr').forEach(r=>{
+   r.hidden=!r.textContent.toLowerCase().includes(e.target.value.toLowerCase().trim())
+   if(!r.hidden)n++
+ })
+ document.querySelector('#total').textContent=n
+}
+</script></html>
